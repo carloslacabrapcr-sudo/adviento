@@ -3,3 +3,4 @@ web-para-subir/
 .claude/
 *.docx
 ~$*
+~WRL*.tmp
