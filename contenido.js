@@ -24,7 +24,7 @@ const DIAS = {
   1: {
     titulo: "Empieza la cuenta atrás",
     fotos: ["fotos/IMG_0878.jpg"],
-    texto: `Hola, mi amor. Hoy empieza diciembre y con él este calendario que he hecho pensando en ti. Durante 25 días vas a poder abrir una cajita nueva: algunas tendrán fotos, otras vídeos, otras solo palabras, y alguna que otra traerá un regalo de verdad.
+    texto: `Hola, mi amor. Hoy empieza diciembre y con él este calendario que he hecho pensando en ti. Durante 25 días vas a poder abrir una cajita nueva: cada una trae una foto nuestra y unas palabras para ti, y alguna que otra traerá un regalo de verdad.
 
 La idea es que cada mañana empiece con un recordatorio de lo mucho que te quiero. Ya lo sabes, pero nunca está de más repetirlo 25 veces seguidas.`,
     regalo: "",
