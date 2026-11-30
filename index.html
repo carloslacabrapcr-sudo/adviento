@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display&family=Dancing+Script:wght@700&family=Josefin+Sans:wght@400;600&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <canvas id="nieve" aria-hidden="true"></canvas>
@@ -40,6 +40,11 @@
     </main>
   </div>
 
+  <button id="sonido" class="boton-sonido" type="button" aria-label="Silenciar sonidos">
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
   <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
   <div id="apertura" class="apertura" aria-hidden="true"><div class="velo"></div><div class="destello"></div></div>
   <div id="confeti" class="confeti" aria-hidden="true"></div>
@@ -62,7 +67,7 @@
     </article>
   </section>
 
-  <script src="contenido.js"></script>
-  <script src="app.js"></script>
+  <script src="contenido.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

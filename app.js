@@ -140,11 +140,103 @@
     return frases[Math.floor(Math.random() * frases.length)];
   }
 
+  // ---------- Sonidos (generados con Web Audio, sin archivos) ----------
+  const Sonido = (() => {
+    let ctx = null;
+    let activo = true;
+    try { activo = localStorage.getItem("adviento-sonido") !== "0"; } catch {}
+
+    function audio() {
+      if (!activo) return null;
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+
+    function ruido(a, t0, dur, vol, f0, f1 = f0, q = 0.9) {
+      const len = Math.ceil(a.sampleRate * dur);
+      const buf = a.createBuffer(1, len, a.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const s = a.createBufferSource(); s.buffer = buf;
+      const f = a.createBiquadFilter(); f.type = "bandpass"; f.Q.value = q;
+      const g = a.createGain();
+      const t = a.currentTime + t0;
+      f.frequency.setValueAtTime(f0, t);
+      f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.25);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f).connect(g).connect(a.destination);
+      s.start(t); s.stop(t + dur + 0.05);
+    }
+
+    function tono(a, t0, freq, dur, vol, tipo = "sine", freqFin) {
+      const o = a.createOscillator(); o.type = tipo;
+      const g = a.createGain();
+      const t = a.currentTime + t0;
+      o.frequency.setValueAtTime(freq, t);
+      if (freqFin) o.frequency.exponentialRampToValueAtTime(freqFin, t + dur * 0.6);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(a.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+    }
+
+    return {
+      get activo() { return activo; },
+      alternar() {
+        activo = !activo;
+        try { localStorage.setItem("adviento-sonido", activo ? "1" : "0"); } catch {}
+        if (activo) this.campanita();
+        return activo;
+      },
+      preparar() { audio(); },                                   // hay que llamarlo dentro del clic (iPhone)
+      vuelo() { const a = audio(); if (a) ruido(a, 0, 0.55, 0.18, 350, 1600, 0.7); },
+      sacudir() {                                                // papel de regalo arrugándose
+        const a = audio(); if (!a) return;
+        for (let k = 0; k < 5; k++) ruido(a, k * 0.11 + Math.random() * 0.03, 0.09, 0.32, 2600 + Math.random() * 1800, 1800, 1.2);
+      },
+      abrir() {                                                  // pop + campanitas + destellos
+        const a = audio(); if (!a) return;
+        tono(a, 0, 320, 0.16, 0.35, "sine", 980);
+        ruido(a, 0, 0.08, 0.4, 1400, 900, 0.8);
+        [1046.5, 1318.5, 1568, 2093].forEach((f, i) => {
+          tono(a, 0.1 + i * 0.075, f, 1.3, 0.13, "triangle");
+          tono(a, 0.1 + i * 0.075, f * 2, 0.8, 0.04, "sine");
+        });
+        for (let k = 0; k < 7; k++) tono(a, 0.45 + k * 0.08 + Math.random() * 0.05, 2200 + Math.random() * 1600, 0.35, 0.035, "sine");
+      },
+      no() {                                                     // "bonk" suave
+        const a = audio(); if (!a) return;
+        tono(a, 0, 196, 0.16, 0.22, "triangle", 150);
+        tono(a, 0.13, 165, 0.2, 0.18, "triangle", 120);
+      },
+      campanita() { const a = audio(); if (a) { tono(a, 0, 1568, 0.6, 0.1, "triangle"); tono(a, 0.08, 2093, 0.7, 0.08, "triangle"); } },
+    };
+  })();
+
+  const botonSonido = $("#sonido");
+  function pintarBotonSonido() {
+    botonSonido.classList.toggle("apagado", !Sonido.activo);
+    botonSonido.setAttribute("aria-label", Sonido.activo ? "Silenciar sonidos" : "Activar sonidos");
+    botonSonido.setAttribute("aria-pressed", String(!Sonido.activo));
+  }
+  botonSonido.addEventListener("click", () => { Sonido.alternar(); pintarBotonSonido(); });
+  pintarBotonSonido();
+
   // ---------- Pulsar una casilla ----------
   let animando = false;
   function pulsar(n, el, estado) {
     if (animando) return;
+    Sonido.preparar();
     if (estado === "bloqueado") {
+      Sonido.no();
       el.classList.remove("no"); void el.offsetWidth; el.classList.add("no");
       aviso(fraseBloqueado(n));
       return;
@@ -172,9 +264,9 @@
 
     const s = Math.min(innerWidth * 0.78, innerHeight * 0.56, 380);
     const pasos = [
-      [20, () => { ap.classList.add("fase-centro"); poner((innerHeight - s) / 2, (innerWidth - s) / 2, s, s); }],
-      [700, () => ap.classList.add("fase-sacudir")],
-      [1320, () => { ap.classList.remove("fase-sacudir"); ap.classList.add("fase-abrir"); confeti(); }],
+      [20, () => { ap.classList.add("fase-centro"); poner((innerHeight - s) / 2, (innerWidth - s) / 2, s, s); Sonido.vuelo(); }],
+      [700, () => { ap.classList.add("fase-sacudir"); Sonido.sacudir(); }],
+      [1320, () => { ap.classList.remove("fase-sacudir"); ap.classList.add("fase-abrir"); confeti(); Sonido.abrir(); }],
       [2250, () => { ap.classList.add("fase-expandir"); poner(0, 0, innerWidth, innerHeight); }],
       [2700, () => irADia(n)],
       [3250, () => { ap.className = "apertura"; c.remove(); el.style.visibility = ""; animando = false; }],
