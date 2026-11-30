@@ -55,7 +55,7 @@ Son cosas que a lo mejor ni tú notas que haces. Yo sí. Todas. Y nunca dejes de
   },
   5: {
     titulo: "Nuestros sitios",
-    fotos: ["fotos/IMG_2548.jpg"],
+    fotos: ["fotos/IMG_0219.jpg"],
     texto: `Hay sitios que ya no son solo sitios, son nuestros. Sobre todo, sitios de comida jaja. Sitios como el parque donde te pedí salir, la finca de tus abuelos, tu antiguo barrio, son sitios que, cada vez que paso por allí, o que alguien lo nombra, pienso en ti.
 
 Me hace ilusión pensar en todos los sitios que todavía nos quedan por convertir en nuestros.`,
@@ -63,7 +63,7 @@ Me hace ilusión pensar en todos los sitios que todavía nos quedan por converti
   },
   6: {
     titulo: "Lo que aprendo contigo",
-    fotos: ["fotos/IMG_7233.jpg"],
+    fotos: ["fotos/IMG_2411.jpg"],
     texto: `Contigo he aprendido cosas que no sabía que me faltaban. A tener más paciencia, a decir las cosas en vez de guardármelas, a disfrutar de los planes tranquilos a reírme de mí mismo, a desahogarme llorando en muchas ocasiones (soy un llorica, lo sé), a saber, lo bonito que es estar en pareja y lo bonito que es tenerte a ti como pareja.
 
 No sé si te das cuenta, pero me haces mejor persona sin intentarlo. Solo siendo tú. Nunca dejes de serlo por favor.`,
@@ -79,7 +79,7 @@ Quiero que sepas que en esos días también estoy. No hace falta que me explique
   },
   8: {
     titulo: "Nuestra canción",
-    fotos: ["fotos/IMG_4023.jpg"],
+    fotos: ["fotos/IMG_0357.jpg"],
     texto: `Hay canciones que ya no puedo escuchar sin pensar en ti. “Ya no me acuerdo” de Estopa es la primera, aunque digas que no te gusta Estopa, cuando me salta cuando voy en el coche me acuerdo del momento en el que me lo dijiste, la puse y la cantamos juntos, juntarte a ti, mi persona favorita, con mi grupo favorito, me hace el hombre más feliz del mundo.
 
 Hoy te propongo un plan: ponla, cierra los ojos un momento y piensa en nosotros. Yo estaré haciendo lo mismo.`,
@@ -87,7 +87,7 @@ Hoy te propongo un plan: ponla, cierra los ojos un momento y piensa en nosotros.
   },
   9: {
     titulo: "Tus manías",
-    fotos: ["fotos/IMG_3585.jpg"],
+    fotos: ["fotos/IMG_7360.jpg"],
     texto: `Te voy a confesar algo: me encantan tus manías. El dejarlo todo impoluto, el cómo te colocas cuando nos vamos a la cama, el cómo tienen que estas las almohadas sí o sí. Cosas que a otra persona le parecerían raras y a mí me parecen lo más bonito del mundo.
 
 Y esas caras que pones. Que no se te ocurra cambiar ninguna.`,
@@ -113,7 +113,7 @@ Lo bueno de echarte de menos es que me recuerda la suerte que tengo cuando está
   },
   12: {
     titulo: "Mi foto favorita",
-    fotos: ["fotos/IMG_4177.jpg"],
+    fotos: ["fotos/IMG_7233.jpg"],
     texto: `Si tuviera que quedarme con una sola foto nuestra, sería esta. [Por qué es tu favorita: qué estabais haciendo, qué pasó justo antes o después].
 
 Cada vez que la veo se me pone una sonrisa tonta. Ya vamos casi por la mitad del calendario, y yo cada vez tengo más ganas de que llegue el día siguiente.`,
@@ -129,7 +129,7 @@ No necesito grandes planes cuando estoy contigo. Contigo hasta un domingo cualqu
   },
   14: {
     titulo: "Gracias",
-    fotos: ["fotos/IMG_0192.jpg"],
+    fotos: ["fotos/IMG_2935.jpg"],
     texto: `Hoy solo quiero darte las gracias. Por tu paciencia conmigo, por escucharme, por apoyarme en lo que hago aunque a veces no lo entiendas del todo, por cuidarme y por quedarte.
 
 Gracias por elegirme cada día. Yo también te elijo a ti.`,
@@ -137,7 +137,7 @@ Gracias por elegirme cada día. Yo también te elijo a ti.`,
   },
   15: {
     titulo: "Lo que veo cuando te miro",
-    fotos: ["fotos/IMG_2935.jpg"],
+    fotos: ["fotos/IMG_8058.jpg"],
     texto: `Ojalá pudieras verte un momento como te veo yo. Verías a alguien preciosa, por dentro y por fuera, que se preocupa por los demás, que es más fuerte de lo que cree y que tiene una forma de mirar el mundo que me encanta.
 
 Cuando dudes de ti, vuelve a abrir este día.`,
@@ -153,7 +153,7 @@ Desde entonces ha habido muchos más, pero ese tiene algo especial: fue el princ
   },
   17: {
     titulo: "Nuestras tonterías",
-    fotos: ["fotos/IMG_7360.jpg"],
+    fotos: ["fotos/IMG_4023.jpg"],
     texto: `Tenemos un idioma propio que nadie más entiende. [Una broma interna, una palabra inventada, un mote]. Si alguien nos escuchara pensaría que estamos locos. Y probablemente tendría razón.
 
 Me encanta que tengamos un mundo solo nuestro, lleno de tonterías que solo nos hacen gracia a nosotros. Como lo de este coche, que ya es uno más de la familia.`,
@@ -161,7 +161,7 @@ Me encanta que tengamos un mundo solo nuestro, lleno de tonterías que solo nos 
   },
   18: {
     titulo: "Tu forma de querer",
-    fotos: ["fotos/IMG_7233.jpg"],
+    fotos: ["fotos/IMG_2548.jpg"],
     texto: `Me gusta mucho cómo quieres. A tu familia, a tus amigos, a mí. Quieres de verdad, con detalles, estando pendiente, acordándote de las fechas y de lo que le preocupa a cada uno.
 
 Tengo mucha suerte de que una de esas personas a las que quieres así sea yo.`,
@@ -169,7 +169,7 @@ Tengo mucha suerte de que una de esas personas a las que quieres así sea yo.`,
   },
   19: {
     titulo: "Una carta para el futuro",
-    fotos: ["fotos/IMG_2698.jpg"],
+    fotos: ["fotos/IMG_0392.jpg"],
     texto: `Hoy te escribo pensando en dentro de unos años. Me imagino releyendo esto contigo [en nuestra casa, después de muchos viajes, con muchas más fotos juntos].
 
 Si estás leyendo esto en el futuro: espero que sigamos riéndonos igual, que sigamos teniendo planes de sofá y que te siga queriendo como hoy. Seguro que más.`,
@@ -177,7 +177,7 @@ Si estás leyendo esto en el futuro: espero que sigamos riéndonos igual, que si
   },
   20: {
     titulo: "Cosas que no te digo",
-    fotos: ["fotos/IMG_0339.jpg"],
+    fotos: ["fotos/IMG_gato.jpg"],
     texto: `Hay cosas que pienso mucho y digo poco, así que hoy te las escribo. Que me encantas recién levantada y despeinada. Que me pongo nervioso cuando me miras fijamente. Que presumo de ti cuando no estás delante. Que a veces todavía no me creo que estés conmigo.
 
 Ahora ya lo sabes. No te acostumbres, que me da vergüenza.`,
@@ -185,7 +185,7 @@ Ahora ya lo sabes. No te acostumbres, que me da vergüenza.`,
   },
   21: {
     titulo: "Invierno contigo",
-    fotos: ["fotos/IMG_5344.jpg"],
+    fotos: ["fotos/IMG_8654.jpg"],
     texto: `Hoy empieza oficialmente el invierno, y aunque el frío no me guste nada, contigo tiene su gracia: tus manos heladas buscando las mías, los chocolates calientes, las mantas, ir abrazados por la calle con la excusa del frío.
 
 Si el invierno es contigo, que dure lo que quiera.`,
@@ -193,7 +193,7 @@ Si el invierno es contigo, que dure lo que quiera.`,
   },
   22: {
     titulo: "Promesas",
-    fotos: ["fotos/IMG_4170.jpg"],
+    fotos: ["fotos/IMG_3585.jpg"],
     texto: `Hoy te quiero hacer unas promesas.
 
 Prometo escucharte incluso cuando me hables de cosas que no entiendo. Prometo pedirte perdón cuando me equivoque. Prometo hacerte reír en los días malos. Prometo seguir sorprendiéndote. Y prometo no comerme lo último de la nevera sin preguntar (lo intentaré).`,
@@ -201,7 +201,7 @@ Prometo escucharte incluso cuando me hables de cosas que no entiendo. Prometo pe
   },
   23: {
     titulo: "Casi Navidad",
-    fotos: ["fotos/IMG_4755.jpg"],
+    fotos: ["fotos/IMG_0788.jpg"],
     texto: `Ya casi estamos. Quedan dos cajitas y me da hasta pena que se acabe. Espero que estos días te hayan sacado alguna sonrisa, porque a mí prepararlos me ha hecho muy feliz.
 
 Repasar todo lo que hemos vivido para hacer este calendario me ha servido para darme cuenta de algo que ya sabía: lo mejor de mi año has sido tú.`,
@@ -209,7 +209,7 @@ Repasar todo lo que hemos vivido para hacer este calendario me ha servido para d
   },
   24: {
     titulo: "Nochebuena",
-    fotos: ["fotos/IMG_0878.jpg"],
+    fotos: ["fotos/IMG_8880.jpg"],
     texto: `Feliz Nochebuena, mi amor. Hoy es una noche para estar con la gente que más quieres, y tú estás la primera de mi lista. [Dónde la pasáis: juntos, cada uno con su familia…].
 
 Esté donde esté esta noche, una parte de mí estará pensando en ti. Mañana se abre la última cajita. Pórtate bien, que viene Papá Noel.`,
@@ -217,7 +217,7 @@ Esté donde esté esta noche, una parte de mí estará pensando en ti. Mañana s
   },
   25: {
     titulo: "Feliz Navidad",
-    fotos: ["fotos/IMG_5344.jpg", "fotos/IMG_4177.jpg", "fotos/IMG_0339.jpg", "fotos/IMG_0192.jpg", "fotos/IMG_2698.jpg", "fotos/IMG_4723.jpg", "fotos/IMG_7233.jpg", "fotos/IMG_4755.jpg", "fotos/IMG_0878.jpg", "fotos/IMG_4023.jpg", "fotos/IMG_7360.jpg", "fotos/IMG_3585.jpg", "fotos/IMG_2548.jpg", "fotos/IMG_4170.jpg", "fotos/IMG_2935.jpg"],
+    fotos: ["fotos/IMG_7233.jpg", "fotos/IMG_4177.jpg", "fotos/IMG_0339.jpg", "fotos/IMG_0192.jpg", "fotos/IMG_0357.jpg", "fotos/IMG_2698.jpg", "fotos/IMG_4723.jpg", "fotos/IMG_8058.jpg", "fotos/IMG_5344.jpg", "fotos/IMG_8654.jpg", "fotos/IMG_4755.jpg", "fotos/IMG_0878.jpg", "fotos/IMG_2411.jpg", "fotos/IMG_gato.jpg", "fotos/IMG_8880.jpg", "fotos/IMG_0219.jpg", "fotos/IMG_4170.jpg", "fotos/IMG_4023.jpg", "fotos/IMG_7360.jpg", "fotos/IMG_3585.jpg", "fotos/IMG_2548.jpg", "fotos/IMG_2935.jpg", "fotos/IMG_0392.jpg", "fotos/IMG_0788.jpg"],
     texto: `Feliz Navidad, mi vida. Hemos llegado al último día del calendario.
 
 Durante 25 días he intentado contarte un poco de todo lo que siento por ti, y aun así me quedo corto. Me haces feliz de una forma muy sencilla y muy de verdad: estando, riéndote conmigo, queriéndome tal y como soy.
