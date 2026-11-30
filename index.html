@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eee6">
+  <title>Calendario de Adviento</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display&family=Dancing+Script:wght@700&family=Josefin+Sans:wght@400;600&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <div class="pagina">
+    <header class="portada">
+      <p class="cal-de">Calendario de</p>
+      <h1 class="cal-adv">adviento</h1>
+      <p class="cal-anio" id="anio"></p>
+      <p class="cal-para" id="para-quien"></p>
+      <p class="sub" id="subtitulo"></p>
+      <svg class="arbol" viewBox="0 0 200 270" aria-hidden="true">
+        <path d="M100 26 6 246h188Z" fill="#a9b08f"/>
+        <g fill="none" stroke="#b5484c" stroke-width="5" stroke-linecap="round">
+          <path d="M72 92c8 6 16 6 22-2s0-14-6-8 4 16 16 16 20-6 28-12"/>
+          <path d="M50 146c10 8 22 8 30-2s0-16-7-9 5 18 19 18 26-6 36-14c6-4 12-6 22-4"/>
+          <path d="M28 202c12 9 26 9 34-2s0-17-8-9 6 19 21 19 30-6 42-14c10-6 22-10 40-4"/>
+        </g>
+        <rect x="93" y="246" width="14" height="24" fill="#3f5e4c"/>
+        <g stroke="#b5484c" stroke-width="5" stroke-linecap="round">
+          <path d="M100 4v32M84 12l32 16M84 28l32-16"/>
+        </g>
+      </svg>
+    </header>
+
+    <main class="cal-wrap">
+      <div id="calendario" class="calendario" aria-label="Días del calendario"></div>
+    </main>
+  </div>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+  <div id="apertura" class="apertura" aria-hidden="true"><div class="velo"></div><div class="destello"></div></div>
+  <div id="confeti" class="confeti" aria-hidden="true"></div>
+
+  <section id="dia" class="dia" role="dialog" aria-modal="true" aria-labelledby="dia-titulo" aria-hidden="true">
+    <article class="carta">
+      <div class="carta-cabecera" id="carta-cabecera">
+        <button class="volver" id="volver" type="button">← Volver</button>
+        <div class="carta-num"><span id="dia-num"></span><small>de diciembre</small></div>
+        <div class="carta-regalo" id="carta-regalo"></div>
+      </div>
+      <div class="carta-cuerpo">
+        <h2 id="dia-titulo"></h2>
+        <div id="dia-galeria"></div>
+        <div id="dia-video"></div>
+        <div class="texto" id="dia-texto"></div>
+        <div id="dia-regalo"></div>
+        <p class="firma" id="dia-firma"></p>
+      </div>
+    </article>
+  </section>
+
+  <script src="contenido.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
