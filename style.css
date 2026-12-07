@@ -358,9 +358,61 @@ body.bloqueado-scroll { overflow: hidden; }
 .texto p { margin: 0 0 .7em; }
 @media (min-width: 640px) { .texto { font-size: 1.75rem; } }
 
-.regalo-hoy { margin-top: 24px; padding: 18px 20px; border-radius: 16px; background: var(--tc); color: var(--tn); }
-.regalo-hoy .et { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; margin-bottom: 6px; }
-.regalo-hoy p { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.45; }
+/* ---- Vale / cupón ---- */
+.vale {
+  --papel: #ffffff;
+  position: relative; display: flex; margin: 30px 4px 8px;
+  border-radius: 14px; background: var(--papel); color: var(--tn);
+  box-shadow: 0 10px 26px -12px rgba(60, 40, 30, .35), 0 0 0 1px rgba(60, 40, 30, .06);
+  transform: rotate(-1.5deg);
+  animation: vale-entra .7s .25s cubic-bezier(.2, 1.4, .4, 1) both;
+  /* muescas a los lados de la línea de corte */
+  -webkit-mask: radial-gradient(circle 11px at var(--corte) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 11px at var(--corte) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 11px at var(--corte) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 11px at var(--corte) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  --corte: calc(100% - 118px);
+}
+.vale::before {                               /* marco interior punteado */
+  content: ""; position: absolute; inset: 7px; border-radius: 9px;
+  border: 2px dashed color-mix(in srgb, var(--tn) 30%, transparent); pointer-events: none;
+}
+.vale-cuerpo {
+  flex: 1; min-width: 0; padding: 20px 18px 18px 24px;
+}
+.vale-et {
+  display: inline-block; font-family: "Josefin Sans", sans-serif; font-weight: 600; font-size: .78rem;
+  letter-spacing: .28em; text-transform: uppercase; padding: 4px 10px 3px; border-radius: 99px;
+  background: var(--tc); color: var(--tn);
+}
+.vale-txt {
+  margin: 10px 0 12px; font-family: "Pacifico", cursive; font-size: 1.65rem; line-height: 1.2;
+  color: var(--rojo, #b5484c); overflow-wrap: anywhere;
+}
+.vale-datos { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .82rem; opacity: .85; }
+.vale-datos b { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; margin-right: 4px; }
+.vale-talon {
+  width: 118px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 14px 10px; border-left: 2px dashed color-mix(in srgb, var(--tn) 35%, transparent);
+  background: var(--tc);
+}
+.vale-dibujo svg { width: 100px; height: auto; display: block; filter: drop-shadow(0 3px 2px rgba(0,0,0,.12)); }
+.vale-num { font-family: "DM Serif Display", serif; font-size: 1.05rem; letter-spacing: .06em; }
+.vale-sello {
+  position: absolute; right: 132px; top: 18px; padding: 3px 10px 2px;
+  font-family: "Josefin Sans", sans-serif; font-weight: 600; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--rojo, #b5484c); border: 2px solid currentColor; border-radius: 6px;
+  transform: rotate(8deg); opacity: .6;
+}
+@media (max-width: 420px) {
+  .vale { --corte: calc(100% - 96px); }
+  .vale-talon { width: 96px; }
+  .vale-dibujo svg { width: 76px; }
+  .vale-txt { font-size: 1.4rem; }
+  .vale-sello { display: none; }
+}
+@keyframes vale-entra { from { opacity: 0; transform: translateY(18px) rotate(4deg) scale(.92); } }
+@media (prefers-reduced-motion: reduce) { .vale { animation: none; } }
 
 .firma { font-family: var(--script); font-size: 1.6rem; color: var(--rojo); text-align: right; margin: 22px 0 0; }
 

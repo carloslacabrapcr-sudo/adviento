@@ -55,7 +55,7 @@ Son cosas que a lo mejor ni tú notas que haces. Yo sí. Todas. Y nunca dejes de
   },
   5: {
     titulo: "Nuestros sitios",
-    fotos: ["fotos/IMG_0219.jpg"],
+    fotos: ["fotos/IMG_2548.jpg"],
     texto: `Hay sitios que ya no son solo sitios, son nuestros. Sobre todo, sitios de comida jaja. Sitios como el parque donde te pedí salir, la finca de tus abuelos, tu antiguo barrio, son sitios que, cada vez que paso por allí, o que alguien lo nombra, pienso en ti.
 
 Me hace ilusión pensar en todos los sitios que todavía nos quedan por convertir en nuestros.`,
@@ -98,7 +98,7 @@ Y esas caras que pones. Que no se te ocurra cambiar ninguna.`,
     fotos: ["fotos/IMG_2698.jpg"],
     texto: `Tengo una lista mental de cosas que quiero hacer contigo. Te dejo unas cuantas:
 
-Viajar a [un destino] y perdernos sin mapa. Ver amanecer aunque nos cueste madrugar. Cocinar algo complicado y que salga fatal. Una maratón de películas sin mirar el móvil.
+Viajar a cualquier país y perdernos sin mapa. Ver amanecer, aunque nos cueste madrugar. Cocinar algo complicado y que salga fatal. Una maratón de películas sin mirar el móvil. Jugar a un juego los dos juntos durante una tarde entera. Y muchas cosas más.
 
 Y seguir apuntando cosas a la lista durante muchos años más.`,
     regalo: "",
@@ -106,47 +106,52 @@ Y seguir apuntando cosas a la lista durante muchos años más.`,
   11: {
     titulo: "Cuando no estás",
     fotos: ["fotos/IMG_4170.jpg"],
-    texto: `Hay días en los que no podemos vernos y se me hacen eternos. Me pillo mirando el móvil esperando tu mensaje, o guardándome cosas para contártelas luego.
+    texto: `Hay días en los que no podemos vernos y se me hacen eternos. Me pillo mirando el móvil esperando tu mensaje, o guardándome cosas para contártelas luego. Mandándote reels por Instagram y deseando que llegue el momento de vernos.
 
-Lo bueno de echarte de menos es que me recuerda la suerte que tengo cuando estás. Y que cada reencuentro sabe mejor.`,
+Lo bueno de echarte de menos es que me recuerda la suerte que tengo cuando estás. Y que cada reencuentro sabe mejor. Se que muchas veces soy un poco pesado, pero es porque no aguanto estar lejos de ti.`,
     regalo: "",
   },
   12: {
-    titulo: "Mi foto favorita",
-    fotos: ["fotos/IMG_7233.jpg"],
-    texto: `Si tuviera que quedarme con una sola foto nuestra, sería esta. [Por qué es tu favorita: qué estabais haciendo, qué pasó justo antes o después].
+    titulo: "La casualidad",
+    fotos: ["fotos/IMG_8058.jpg"],
+    texto: `Muchas veces te lo he dicho, hay veces que me paro a pensar y digo, joder que casualidad del destino o de la vida, que nos hayamos cruzado en ese momento de nuestras vidas, si hubiera sido antes, o después quizá esto no hubiera funcionado, y de verdad que me pongo tan feliz cuando me doy cuenta de que ese cúmulo de casualidades nos han llevado a estar juntos, de verdad que es que no me lo creo.
 
-Cada vez que la veo se me pone una sonrisa tonta. Ya vamos casi por la mitad del calendario, y yo cada vez tengo más ganas de que llegue el día siguiente.`,
+Yo no soy mucho de creer en estas cosas, pero es que te paras a pensar y te das cuenta de que, alguien tiene que estar detrás de el regalo que fuiste para mí. Y por eso me doy cuenta de lo que tengo y de lo que me tengo que esforzar por no perderlo.`,
     regalo: "",
   },
   13: {
     titulo: "Planes de sofá",
     fotos: ["fotos/IMG_4723.jpg"],
-    texto: `Puede que no lo parezca, pero uno de mis planes favoritos del mundo es no hacer nada contigo. Una manta, una serie, algo de picar y tú apoyada en mí. Y si se apunta el gato, mejor.
+    texto: `Puede que no lo parezca, pero uno de mis planes favoritos del mundo es no hacer nada contigo. Una manta, una serie, algo de picar y tú apoyada en mí. Y si se apunta el Paco, mejor. El hecho de estar juntos ya me convierte un mal día en uno bueno.
 
-No necesito grandes planes cuando estoy contigo. Contigo hasta un domingo cualquiera se convierte en un buen día.`,
+No necesito grandes planes cuando estoy contigo. Contigo hasta un domingo cualquiera se convierte en un buen día. Me encanta no hacer nada contigo.`,
     regalo: "",
   },
   14: {
-    titulo: "Gracias",
-    fotos: ["fotos/IMG_2935.jpg"],
-    texto: `Hoy solo quiero darte las gracias. Por tu paciencia conmigo, por escucharme, por apoyarme en lo que hago aunque a veces no lo entiendas del todo, por cuidarme y por quedarte.
+    titulo: "Mi cumpleaños",
+    fotos: ["fotos/IMG_0219.jpg"],
+    texto: `Hoy es mi cumpleaños, y no por eso te iba a dejar sin notita del calendario de adviento.
 
-Gracias por elegirme cada día. Yo también te elijo a ti.`,
-    regalo: "",
+Es un buen día para agradecerte que estes a mi lado siempre, independientemente de si es un día especial o un lunes cualquiera. Es un buen día para agradecerte lo que me cuidas. Y es un buen día para agradecerte lo feliz que me haces.
+
+Y por esto y mucho más, quiero vivir todos y cada uno de los cumpleaños que me queden en mi vida junto a ti.
+
+PD: De alguna manera habrá que celebrar mi cumple jaja.`,
+    regalo: "Cenita en el Miyaki",
+    vale: "sushi",
   },
   15: {
-    titulo: "Lo que veo cuando te miro",
-    fotos: ["fotos/IMG_8058.jpg"],
-    texto: `Ojalá pudieras verte un momento como te veo yo. Verías a alguien preciosa, por dentro y por fuera, que se preocupa por los demás, que es más fuerte de lo que cree y que tiene una forma de mirar el mundo que me encanta.
+    titulo: "1 vuelta y media a tu lado",
+    fotos: ["fotos/IMG_7233.jpg"],
+    texto: `Hoy hacemos año y medio juntos, y al escribir esto, echo la vista atrás, y pienso que; hemos tenido nuestros problemas, más gordos de lo que quizá debieron ser, confusiones de las cuales estamos muy arrepentidos, y situaciones que no querríamos haber vivido, pero buscando el lado bueno a todo esto, creo que nos ha servido para sentar unas bases en la relación, y a convivir en pareja de otra manera, a otro ritmo, creo que si no hubieran existido todas esas situaciones de las que te hablo, no podríamos estar agusto el uno con el otro, nunca nos hubiéramos acabado poniendo de acuerdo para nada. Lo mejor de todo esto, es que hemos aprendido a cargar juntos con los problemas, porque por separado las cosas pesan más. Por esto seguimos juntos y seguimos tan unidos, porque nunca nos cansaremos el uno del otro, somos un gran equipo y una gran pareja, nos merecemos todo lo bueno que nos pase. Con todo y con eso, te amé, te amo, y te amaré, siempre juntos.
 
-Cuando dudes de ti, vuelve a abrir este día.`,
+PD: Hoy te va a caer otro regalito durante el día jijiji.`,
     regalo: "",
   },
   16: {
     titulo: "Aquel beso",
     fotos: ["fotos/IMG_4177.jpg"],
-    texto: `Me acuerdo de nuestro primer beso. [Dónde fue, cómo fue, qué sentiste]. Creo que no se me va a olvidar nunca.
+    texto: `Me acuerdo de nuestro primer beso. Dejándote en tu casa, yo en el coche, los dos con unos nervios de pena, y ese abrazo que me diste, con el que terminaste dando el paso, dándome un beso. Creo que no se me va a olvidar nunca.
 
 Desde entonces ha habido muchos más, pero ese tiene algo especial: fue el principio de todo esto.`,
     regalo: "",
@@ -160,11 +165,11 @@ Me encanta que tengamos un mundo solo nuestro, lleno de tonterías que solo nos 
     regalo: "",
   },
   18: {
-    titulo: "Tu forma de querer",
-    fotos: ["fotos/IMG_2548.jpg"],
-    texto: `Me gusta mucho cómo quieres. A tu familia, a tus amigos, a mí. Quieres de verdad, con detalles, estando pendiente, acordándote de las fechas y de lo que le preocupa a cada uno.
+    titulo: "Gracias",
+    fotos: ["fotos/IMG_2935.jpg"],
+    texto: `Hoy solo quiero darte las gracias. Por tu paciencia conmigo, por escucharme, por apoyarme en lo que hago aunque a veces no lo entiendas del todo, por cuidarme y por quedarte.
 
-Tengo mucha suerte de que una de esas personas a las que quieres así sea yo.`,
+Gracias por elegirme cada día. Yo también te elijo a ti.`,
     regalo: "",
   },
   19: {
@@ -184,11 +189,11 @@ Ahora ya lo sabes. No te acostumbres, que me da vergüenza.`,
     regalo: "",
   },
   21: {
-    titulo: "Invierno contigo",
+    titulo: "Lo que veo cuando te miro",
     fotos: ["fotos/IMG_8654.jpg"],
-    texto: `Hoy empieza oficialmente el invierno, y aunque el frío no me guste nada, contigo tiene su gracia: tus manos heladas buscando las mías, los chocolates calientes, las mantas, ir abrazados por la calle con la excusa del frío.
+    texto: `Ojalá pudieras verte un momento como te veo yo. Verías a alguien preciosa, por dentro y por fuera, que se preocupa por los demás, que es más fuerte de lo que cree y que tiene una forma de mirar el mundo que me encanta. Verías a la persona a la que admiro, a la persona que quiero que admiren mis hijos, a la persona que me imagino viniendo al altar vestida de blanco el día de mi boda.
 
-Si el invierno es contigo, que dure lo que quiera.`,
+Cuando dudes de ti, vuelve a abrir este día. Eres muy fuerte, y vales mucho, que nunca nadie te haga pensar lo contrario.`,
     regalo: "",
   },
   22: {

@@ -315,6 +315,57 @@
     return `<video controls playsinline preload="metadata" src="${esc(v)}#t=0.1"></video>`;
   }
 
+  // ---------- Vale / cupón del regalo ----------
+  const DIBUJOS_VALE = {
+    // Plato con nigiris, un maki y palillos
+    sushi: `<svg viewBox="0 0 120 90" aria-hidden="true">
+      <ellipse cx="58" cy="62" rx="50" ry="17" fill="#2f3a36"/>
+      <ellipse cx="58" cy="59" rx="50" ry="17" fill="#3f4c47"/>
+      <g transform="translate(20 38)">
+        <rect x="0" y="10" width="34" height="16" rx="8" fill="#fffaf2" stroke="#d9cfbf" stroke-width="1.5"/>
+        <path d="M-2 13c4-11 34-11 38 0 0 3-6 4-19 4S-2 16-2 13Z" fill="#f2896b"/>
+        <path d="M6 7l4 8M14 5l3 10M22 5l2 10M29 7l1 8" stroke="#ffd2c2" stroke-width="2" stroke-linecap="round"/>
+        <rect x="13" y="4" width="8" height="22" rx="1.5" fill="#24302b"/>
+      </g>
+      <g transform="translate(58 36)">
+        <rect x="0" y="10" width="34" height="16" rx="8" fill="#fffaf2" stroke="#d9cfbf" stroke-width="1.5"/>
+        <path d="M-2 13c4-11 34-11 38 0 0 3-6 4-19 4S-2 16-2 13Z" fill="#f6b04a"/>
+        <path d="M6 7l4 8M14 5l3 10M22 5l2 10M29 7l1 8" stroke="#ffe2a8" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(88 60)">
+        <circle r="11" fill="#24302b"/><circle r="8" fill="#fffaf2"/><circle r="4" fill="#f2896b"/>
+        <circle cx="-2" cy="2" r="1.6" fill="#8fb48a"/>
+      </g>
+      <path d="M8 22 72 6M12 28 76 13" stroke="#b07a4a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M8 22 22 18.5M12 28 26 24.5" stroke="#b5484c" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`,
+    regalo: `<svg viewBox="0 0 120 90" aria-hidden="true">
+      <rect x="30" y="36" width="60" height="44" rx="5" fill="var(--gc)"/>
+      <rect x="25" y="26" width="70" height="14" rx="4" fill="var(--gc)"/>
+      <rect x="54" y="26" width="12" height="54" fill="var(--gr)"/>
+      <path d="M60 26c-10-18-30-12-20-2 4 4 14 3 20 2Zm0 0c10-18 30-12 20-2-4 4-14 3-20 2Z" fill="var(--gb)"/>
+    </svg>`,
+  };
+
+  function vale(n, d) {
+    const dibujo = DIBUJOS_VALE[d.vale] || DIBUJOS_VALE.regalo;
+    return `<div class="vale">
+      <div class="vale-cuerpo">
+        <span class="vale-et">Vale por</span>
+        <p class="vale-txt">${esc(d.regalo)}</p>
+        <div class="vale-datos">
+          <span><b>Para</b> ${esc(CONFIG.paraQuien.replace(/^para\s+/i, "")) || "ti"}</span>
+          <span><b>Válido</b> cuando tú quieras</span>
+        </div>
+      </div>
+      <div class="vale-talon">
+        <div class="vale-dibujo">${dibujo}</div>
+        <span class="vale-num">Nº ${String(n).padStart(2, "0")}</span>
+      </div>
+      <span class="vale-sello">Canjeable</span>
+    </div>`;
+  }
+
   function pintarDia(n) {
     const d = DIAS[n] || {};
     $(".carta").className = `carta c-${COLOR[n] || "rosa"}`;
@@ -347,9 +398,7 @@
       .trim().split(/\n\s*\n/).filter(Boolean)
       .map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
 
-    $("#dia-regalo").innerHTML = d.regalo
-      ? `<div class="regalo-hoy"><span class="et">🎁 Tu regalo de hoy</span><p>${esc(d.regalo)}</p></div>`
-      : "";
+    $("#dia-regalo").innerHTML = d.regalo ? vale(n, d) : "";
     $("#dia-firma").textContent = CONFIG.firma || "";
   }
 
