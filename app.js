@@ -113,7 +113,9 @@
       b.innerHTML =
         `<span class="num">${n}</span><span class="gift">${svgRegalo(variante(n))}</span>` +
         (estado === "bloqueado" ? `<span class="candado">${CANDADO}</span>` : "") +
-        (estado === "hoy" ? '<span class="etiqueta-hoy">¡Hoy!</span>' : "");
+        (estado === "hoy" ? '<span class="etiqueta-hoy">¡Hoy!</span>' : "") +
+        ((DIAS[n] || {}).decoracion === "aniversario" ? ADORNO_CASILLA : "");
+      if ((DIAS[n] || {}).decoracion === "aniversario") b.classList.add("especial");
       b.addEventListener("click", () => pulsar(n, b, estado));
       cont.appendChild(b);
     }
@@ -315,6 +317,74 @@
     return `<video controls playsinline preload="metadata" src="${esc(v)}#t=0.1"></video>`;
   }
 
+  // ---------- Decoración de aniversario (corazones y flores) ----------
+  const P = { rosa: "#f2b8bf", coral: "#ec8f95", rojo: "#b5484c", crema: "#fff6ee", amarillo: "#f6c453", salvia: "#a9b08f", verde: "#3f5e4c" };
+  const flor = (x, y, r, c, rot = 0, centro = P.amarillo) =>
+    `<g transform="translate(${x} ${y}) rotate(${rot})">` +
+    [0, 72, 144, 216, 288].map((a) => `<ellipse cy="${-r * 0.6}" rx="${r * 0.42}" ry="${r * 0.62}" fill="${c}" transform="rotate(${a})"/>`).join("") +
+    `<circle r="${r * 0.3}" fill="${centro}"/><circle r="${r * 0.12}" cx="${-r * 0.08}" cy="${-r * 0.08}" fill="#fff" opacity=".6"/></g>`;
+  const hoja = (x, y, rot, s = 1, c = P.salvia) =>
+    `<path d="M0 0c6-8 18-8 24 0-6 8-18 8-24 0Z" fill="${c}" transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"/>`;
+  const corazon = (x, y, s, c, rot = 0) =>
+    `<path d="M0 4C-2-3-11-2-11 5c0 6 7 10 11 13 4-3 11-7 11-13 0-7-9-8-11-1Z" fill="${c}" transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"/>`;
+
+  const RAMO = (girado) => `<svg class="ramo${girado ? " girado" : ""}" viewBox="0 0 120 120" aria-hidden="true">
+    ${hoja(40, 58, -20, 1.3)}${hoja(58, 40, -70, 1.3, P.verde)}${hoja(30, 34, -45, 1.1)}${hoja(62, 62, 20, 1.1, P.verde)}
+    ${flor(36, 36, 22, P.rosa, 10)}${flor(70, 28, 15, P.crema, 30, P.coral)}${flor(28, 72, 14, P.coral, 0)}
+    ${corazon(74, 64, 1.1, P.rojo, 12)}</svg>`;
+
+  const GUIRNALDA = (() => {
+    let s = `<path d="M-10 40C40 18 80 52 130 34s90-18 140 2 90 16 140-4 90-16 140 4 60 14 80 8" fill="none" stroke="${P.verde}" stroke-width="2.5" stroke-linecap="round"/>`;
+    const colores = [P.rosa, P.crema, P.coral, P.rosa, P.crema, P.coral, P.rosa, P.crema];
+    for (let i = 0; i < 8; i++) {
+      const x = 20 + i * 80, y = 36 + (i % 2 ? -8 : 6);
+      s += hoja(x - 22, y + 2, -15, 0.9) + hoja(x + 6, y - 4, 25, 0.9, P.salvia);
+      s += i % 3 === 2 ? corazon(x, y - 4, 1.2, P.crema) : flor(x, y, i % 2 ? 13 : 16, colores[i], i * 23, i % 3 === 1 ? P.rojo : P.amarillo);
+    }
+    return `<svg class="guirnalda" viewBox="0 0 640 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
+  })();
+
+  const ADORNO_CASILLA = `<span class="adorno-casilla" aria-hidden="true"><svg viewBox="0 0 60 60">
+    ${hoja(12, 44, -40, 0.8)}${hoja(26, 50, -10, 0.7, P.salvia)}${flor(18, 42, 10, P.rosa, 15)}${flor(34, 48, 7, P.crema, 40, P.coral)}</svg>
+    <i></i><i></i><i></i></span>`;
+
+  let lluviaTimer;
+  function lluviaDeAmor(activa) {
+    const cont = $("#lluvia"), delante = $("#lluvia-delante");
+    clearInterval(lluviaTimer);
+    cont.innerHTML = delante.innerHTML = "";
+    if (!activa || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const uno = (retraso = 0) => {
+      const el = document.createElement("span");
+      const esFlor = Math.random() < 0.35;
+      const c = [P.rosa, P.coral, P.rojo, P.crema][Math.floor(Math.random() * 4)];
+      const alFrente = Math.random() < 0.3;
+      el.className = "gota";
+      el.innerHTML = `<svg viewBox="-14 -14 28 34">${esFlor ? flor(0, 0, 11, c === P.rojo ? P.rosa : c, 0) : corazon(0, -4, 1, c)}</svg>`;
+      const tam = alFrente ? 10 + Math.random() * 8 : 12 + Math.random() * 20;
+      el.style.cssText = `left:${Math.random() * 100}%;width:${tam}px;--dur:${7 + Math.random() * 6}s;--del:${retraso}s;--x:${(Math.random() - 0.5) * 120}px;--r:${(Math.random() - 0.5) * 140}deg`;
+      el.addEventListener("animationend", () => el.remove());
+      (alFrente ? delante : cont).appendChild(el);
+    };
+    for (let i = 0; i < 14; i++) uno(-Math.random() * 10);
+    lluviaTimer = setInterval(() => { if (cont.childElementCount + delante.childElementCount < 26) uno(); }, 650);
+  }
+
+  function decorar(d) {
+    const aniv = d.decoracion === "aniversario";
+    $(".carta").classList.toggle("aniversario", aniv);
+    $("#dia-adorno").innerHTML = aniv
+      ? `<p class="aniv-cinta"><span>♥</span> Nuestro aniversario <span>♥</span></p>`
+      : "";
+    $("#dia-adorno-fin").innerHTML = aniv
+      ? `<svg class="separador" viewBox="0 0 240 40" aria-hidden="true"><path d="M10 22c40-14 60 10 100 0M130 22c40-10 60 14 100 0" fill="none" stroke="${P.salvia}" stroke-width="2" stroke-linecap="round"/>${hoja(78, 16, -20, 0.7)}${hoja(140, 22, 20, 0.7, P.verde)}${flor(96, 18, 8, P.rosa)}${flor(144, 18, 7, P.coral, 30)}${corazon(120, 12, 1.1, P.rojo)}</svg>`
+      : "";
+    const cab = $("#carta-cabecera");
+    cab.querySelector(".guirnalda")?.remove();
+    if (aniv) cab.insertAdjacentHTML("beforeend", GUIRNALDA);
+    lluviaDeAmor(aniv);
+  }
+
   // ---------- Vale / cupón del regalo ----------
   const DIBUJOS_VALE = {
     // Plato con nigiris, un maki y palillos
@@ -378,7 +448,7 @@
     if (fotos.length) {
       gal.innerHTML =
         '<div class="galeria">' +
-        fotos.map((f, i) => `<figure><div class="polaroid"><img src="${esc(f.src)}" alt="Foto ${i + 1} del día ${n}" ${i ? 'loading="lazy"' : ""}>${f.pie ? `<figcaption>${esc(f.pie)}</figcaption>` : ""}</div></figure>`).join("") +
+        fotos.map((f, i) => `<figure><div class="polaroid">${d.decoracion === "aniversario" ? RAMO(false) + RAMO(true) : ""}<img src="${esc(f.src)}" alt="Foto ${i + 1} del día ${n}" ${i ? 'loading="lazy"' : ""}>${f.pie ? `<figcaption>${esc(f.pie)}</figcaption>` : ""}</div></figure>`).join("") +
         "</div>" +
         (fotos.length > 1 ? '<div class="puntos">' + fotos.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}" class="${i ? "" : "activo"}"></button>`).join("") + "</div>" : "");
       const carr = gal.querySelector(".galeria");
@@ -400,6 +470,7 @@
 
     $("#dia-regalo").innerHTML = d.regalo ? vale(n, d) : "";
     $("#dia-firma").textContent = CONFIG.firma || "";
+    decorar(d);
   }
 
   function abrirVista(n) {
@@ -420,7 +491,7 @@
     v.setAttribute("aria-hidden", "true");
     document.body.classList.remove("bloqueado-scroll");
     v.querySelectorAll("video").forEach((x) => x.pause());
-    setTimeout(() => { if (!v.classList.contains("visible")) $("#dia-video").innerHTML = ""; }, 500);
+    setTimeout(() => { if (!v.classList.contains("visible")) { $("#dia-video").innerHTML = ""; lluviaDeAmor(false); } }, 500);
     pintarCalendario();
   }
 

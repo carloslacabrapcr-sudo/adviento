@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display&family=Dancing+Script:wght@700&family=Josefin+Sans:wght@400;600&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <canvas id="nieve" aria-hidden="true"></canvas>
@@ -50,6 +50,7 @@
   <div id="confeti" class="confeti" aria-hidden="true"></div>
 
   <section id="dia" class="dia" role="dialog" aria-modal="true" aria-labelledby="dia-titulo" aria-hidden="true">
+    <div id="lluvia" class="lluvia" aria-hidden="true"></div>
     <article class="carta">
       <div class="carta-cabecera" id="carta-cabecera">
         <button class="volver" id="volver" type="button">← Volver</button>
@@ -58,16 +59,19 @@
       </div>
       <div class="carta-cuerpo">
         <h2 id="dia-titulo"></h2>
+        <div id="dia-adorno"></div>
         <div id="dia-galeria"></div>
         <div id="dia-video"></div>
         <div class="texto" id="dia-texto"></div>
         <div id="dia-regalo"></div>
+        <div id="dia-adorno-fin"></div>
         <p class="firma" id="dia-firma"></p>
       </div>
     </article>
+    <div id="lluvia-delante" class="lluvia delante" aria-hidden="true"></div>
   </section>
 
-  <script src="contenido.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="contenido.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

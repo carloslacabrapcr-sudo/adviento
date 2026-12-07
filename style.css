@@ -419,3 +419,76 @@ body.bloqueado-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* =========================================================
+   Aniversario (día 15): corazones y flores
+   ========================================================= */
+.lluvia { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.dia .carta { position: relative; z-index: 1; }
+.gota {
+  position: absolute; bottom: -40px; display: block; opacity: 0;
+  animation: subir var(--dur) linear var(--del) forwards;
+}
+.lluvia.delante { z-index: 2; opacity: .6; }
+.gota svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 2px rgba(120,40,50,.15)); }
+@keyframes subir {
+  0%   { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10%  { opacity: .9; }
+  50%  { transform: translate(var(--x), -55vh) rotate(calc(var(--r) / 2)); }
+  85%  { opacity: .8; }
+  100% { transform: translate(calc(var(--x) * -.4), -112vh) rotate(var(--r)); opacity: 0; }
+}
+
+/* Cabecera con corazones de fondo y guirnalda de flores */
+.carta.aniversario .carta-cabecera {
+  padding-bottom: 54px;
+  background-color: var(--tc);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 18c-1-4-7-3-7 1s4 6 7 8c3-2 7-4 7-8s-6-5-7-1Z' fill='%23f2b8bf' opacity='.28'/%3E%3Cpath d='M48 48c-1-3-5-2-5 1s3 4 5 6c2-2 5-3 5-6s-4-4-5-1Z' fill='%23fff6ee' opacity='.22'/%3E%3C/svg%3E");
+}
+.carta.aniversario .guirnalda {
+  position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 60px; pointer-events: none;
+}
+.carta.aniversario .carta-cabecera > :not(.guirnalda) { position: relative; z-index: 1; }
+
+.aniv-cinta {
+  display: inline-flex; align-items: center; gap: 10px; margin: -6px 0 14px; padding: 6px 18px 4px;
+  font-family: "Dancing Script", cursive; font-weight: 700; font-size: 1.45rem; color: var(--rojo);
+  background: #fde6e8; border-radius: 99px;
+  box-shadow: inset 0 0 0 2px #f2b8bf;
+}
+.aniv-cinta span { font-size: 1rem; animation: latido 1.4s ease-in-out infinite; display: inline-block; }
+.aniv-cinta span:last-child { animation-delay: .7s; }
+@keyframes latido { 0%,100% { transform: scale(1); } 20% { transform: scale(1.35); } 40% { transform: scale(1); } }
+
+/* Ramos de flores en las esquinas de la foto */
+.carta.aniversario .galeria { padding: 40px 38px 44px; margin: -14px -38px -10px; }
+.carta.aniversario .polaroid { position: relative; }
+.ramo { position: absolute; width: 96px; height: 96px; left: -40px; top: -38px; z-index: 2; pointer-events: none;
+  filter: drop-shadow(0 4px 4px rgba(90,40,40,.18)); animation: mecer 5s ease-in-out infinite; transform-origin: 40% 40%; }
+.ramo.girado { left: auto; top: auto; right: -40px; bottom: -36px; transform: rotate(180deg); animation-name: mecer2; transform-origin: 60% 60%; }
+@keyframes mecer { 0%,100% { rotate: -3deg; } 50% { rotate: 4deg; } }
+@keyframes mecer2 { 0%,100% { rotate: 3deg; } 50% { rotate: -4deg; } }
+
+.separador { display: block; width: 280px; max-width: 70%; margin: 18px auto 0; }
+
+/* Casilla del día 15 en el calendario */
+.casilla.especial .adorno-casilla { position: absolute; inset: 0; pointer-events: none; }
+.casilla.especial .adorno-casilla svg { position: absolute; left: 4px; bottom: 4px; width: 46%; max-width: 90px; }
+.casilla.especial .adorno-casilla i {
+  position: absolute; width: 14px; height: 14px; top: 30%; left: 62%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -6 24 26'%3E%3Cpath d='M0 4C-2-3-11-2-11 5c0 6 7 10 11 13 4-3 11-7 11-13 0-7-9-8-11-1Z' fill='%23f2b8bf'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: flotar-corazon 3.6s ease-in-out infinite;
+}
+.casilla.especial .adorno-casilla i:nth-of-type(2) { left: 22%; top: 22%; width: 10px; height: 10px; animation-delay: 1.2s; }
+.casilla.especial .adorno-casilla i:nth-of-type(3) { left: 76%; top: 52%; width: 11px; height: 11px; animation-delay: 2.3s; }
+@keyframes flotar-corazon { 0%,100% { transform: translateY(0) scale(1); opacity: .9; } 50% { transform: translateY(-10px) scale(1.15); opacity: .6; } }
+.casilla.especial .gift { z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ramo, .aniv-cinta span, .casilla.especial .adorno-casilla i { animation: none; }
+}
+@media (max-width: 639px) {
+  .carta.aniversario .galeria { padding: 32px 18px 36px; margin: -10px -18px -6px; }
+  .ramo { width: 72px; height: 72px; left: -8px; top: -24px; }
+  .ramo.girado { right: -8px; bottom: -22px; }
+}

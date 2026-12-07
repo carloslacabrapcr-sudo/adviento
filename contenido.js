@@ -147,6 +147,7 @@ PD: De alguna manera habrá que celebrar mi cumple jaja.`,
 
 PD: Hoy te va a caer otro regalito durante el día jijiji.`,
     regalo: "",
+    decoracion: "aniversario",
   },
   16: {
     titulo: "Aquel beso",
